@@ -171,13 +171,36 @@ button{font:inherit}
     box-sizing:border-box;
   }
 
-  .stage .name{
-    font-size:clamp(28px,8vw,44px);
-    line-height:1.05;
-    max-width:100%;
-    overflow-wrap:anywhere;
-    word-break:break-word;
-  }
+  
+
+
+.stage .name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  overflow: visible;
+}
+
+.stage .name .participant-name {
+  display: block !important;
+  width: max-content !important;
+  max-width: none !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  text-align: center !important;
+}
+
+
+
+
 
   .group-reveal{
     max-width:100%;
@@ -559,6 +582,210 @@ html:fullscreen .results{flex-basis:30vh}
 
 }
 
+
+/* ===== MODE HASIL AKHIR GROUP DRAW ===== */
+
+
+body.done .hero {
+  display: none !important;
+}
+
+body.done .results {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+
+body.done .app {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 18px 24px !important;
+}
+
+body.done .topbar {
+  margin-bottom: 12px !important;
+}
+
+body.done .board-section {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+body.done .board {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  width: 100% !important;
+}
+
+body.done .board .card {
+  min-width: 0 !important;
+  padding: 16px !important;
+}
+
+body.done .board .card-head strong {
+  font-size: 18px !important;
+}
+
+body.done .board .badge {
+  font-size: 11px !important;
+}
+
+body.done .board .people {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+}
+
+body.done .board .person {
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+  padding: 8px !important;
+  overflow-wrap: anywhere !important;
+}
+
+body.done .board .leader {
+  padding: 12px !important;
+  margin-bottom: 10px !important;
+}
+
+body.done .board .leader span {
+  font-size: 10px !important;
+}
+
+body.done .board .leader strong {
+  font-size: 15px !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* Tablet dan layar lebih sempit */
+@media (max-width: 1000px) {
+  body.done .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* HP */
+@media (max-width: 620px) {
+  body.done .app {
+    padding: 12px !important;
+  }
+
+  body.done .board {
+    grid-template-columns: 1fr !important;
+  }
+
+  body.done .board .card-head strong {
+    font-size: 16px !important;
+  }
+
+  body.done .board .person {
+    font-size: 13px !important;
+  }
+}
+
+
+
+/* FIX: setiap nama peserta harus satu baris */
+.stage .name .participant-name {
+  display: block !important;
+  width: max-content !important;
+  max-width: none !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  flex-shrink: 0 !important;
+}
+
+/* Ukuran nama disesuaikan agar nama panjang tetap muat */
+.stage .name .participant-name {
+  font-size: clamp(18px, 2.5vw, 34px) !important;
+  line-height: 1.15 !important;
+}
+
+/* Pastikan wadah tidak memotong nama */
+.stage .name {
+  overflow: visible !important;
+  align-items: center !important;
+}
+
+
+/* FIX FINAL: pusatkan setiap nama peserta */
+.stage .name {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.stage .name .participant-name {
+  display: block !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+
+/* ===== FIX TAMPILAN GROUP BOARD SETELAH DRAW SELESAI ===== */
+
+body.done .board-section {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  margin-top: 16px !important;
+}
+
+body.done .board {
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  width: 100% !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+body.done .board .card {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-height: 180px !important;
+}
+
+@media (max-width: 900px) {
+  body.done .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 520px) {
+  body.done .board {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+
+
 </style>
 </head>
 <body>
@@ -740,45 +967,72 @@ function render() {
   // =========================
   // GROUP BOARD
   // =========================
-  const board = $("board");
-  board.innerHTML = "";
+  
+const board = $("board");
+board.innerHTML = "";
 
-  for (let g = 1; g <= GROUPS; g++) {
-    const list = assigned.filter(function (x) {
-      return x.group === g;
-    });
+for (let g = 1; g <= GROUPS; g++) {
+  const list = assigned.filter(function (x) {
+    return x.group === g;
+  });
 
-    const card = document.createElement("div");
-    card.className = "card";
+  const leader = leaders[g - 1];
 
-    const cardHead = document.createElement("div");
-    cardHead.className = "card-head";
+  const card = document.createElement("div");
+  card.className = "card";
 
-    const title = document.createElement("strong");
-    title.textContent = "GROUP " + String(g).padStart(2, "0");
+  const cardHead = document.createElement("div");
+  cardHead.className = "card-head";
 
-    const badge = document.createElement("span");
-    badge.className = "badge";
-    badge.textContent = list.length + " / " + targetSize(g) + " ORANG";
+  const title = document.createElement("strong");
+  title.textContent = "GROUP " + String(g).padStart(2, "0");
 
-    cardHead.appendChild(title);
-    cardHead.appendChild(badge);
+  const badge = document.createElement("span");
+  badge.className = "badge";
+  badge.textContent = list.length + " / " + targetSize(g) + " ORANG";
 
-    const people = document.createElement("div");
-    people.className = "people";
+  cardHead.appendChild(title);
+  cardHead.appendChild(badge);
+  card.appendChild(cardHead);
 
-    list.forEach(function (x) {
-      const p = document.createElement("div");
-      p.className = "person";
-      p.textContent = x.name;
-      people.appendChild(p);
-    });
+  // Tampilkan ketua setelah dipilih.
+  if (leader) {
+    const leaderBox = document.createElement("div");
+    leaderBox.className = "leader";
 
-    card.appendChild(cardHead);
-    card.appendChild(people);
-    board.appendChild(card);
+    const leaderLabel = document.createElement("span");
+    leaderLabel.textContent = "👑 KETUA KELOMPOK";
+
+    const leaderName = document.createElement("strong");
+    leaderName.textContent = leader.name;
+
+    leaderBox.appendChild(leaderLabel);
+    leaderBox.appendChild(leaderName);
+    card.appendChild(leaderBox);
   }
+
+  const people = document.createElement("div");
+  people.className = "people";
+
+  list.forEach(function (x) {
+    const p = document.createElement("div");
+    p.className = "person";
+
+    // Ketua tidak diulang dalam daftar anggota.
+    if (leader && x.id === leader.id) {
+      return;
+    }
+
+    p.textContent = x.name;
+    people.appendChild(p);
+  });
+
+  card.appendChild(people);
+  board.appendChild(card);
 }
+
+}
+
 
 function confetti() {
   const box = $("confetti");
@@ -795,58 +1049,92 @@ function confetti() {
   setTimeout(() => box.innerHTML = "", 3200);
 }
 
+
 function draw() {
   if (busy || !available.length) return;
+
   busy = true;
   $("drawBtn").disabled = true;
   $("status").textContent = "DRAWING...";
   $("group").textContent = "???";
-  $("hint").textContent = "Menentukan peserta dan kelompok...";
+  $("hint").textContent = "Mengundi peserta dan menentukan kelompok...";
   $("name").classList.add("rolling");
 
+  const batchSize = Math.min(5, available.length);
+  const winners = [];
   const start = performance.now();
+
   const timer = setInterval(() => {
-    const temp = available[Math.floor(Math.random() * available.length)];
-    $("name").textContent = temp.name;
+    if (available.length) {
+      const temp =
+        available[Math.floor(Math.random() * available.length)];
+      $("name").textContent = temp.name;
+    }
+
     if (performance.now() - start >= 1450) {
       clearInterval(timer);
 
-      const idx = Math.floor(Math.random() * available.length);
-      const person = available.splice(idx, 1)[0];
-      const group = pickGroup();
+      for (let i = 0; i < batchSize; i++) {
+        const idx = Math.floor(Math.random() * available.length);
+        const person = available.splice(idx, 1)[0];
 
-      counts[group - 1]++;
-      assigned.push({...person, group});
+        // Pilih kelompok yang masih memiliki kapasitas.
+        const group = pickGroup();
+
+        counts[group - 1]++;
+        const result = { ...person, group };
+        assigned.push(result);
+        winners.push(result);
+      }
 
       $("name").classList.remove("rolling");
       $("name").classList.add("reveal");
-      $("name").textContent = person.name;
       $("group").classList.add("reveal");
-      $("group").textContent = `GROUP ${String(group).padStart(2,"0")}`;
-      $("status").textContent = "CONGRATULATIONS";
-      $("meta").textContent = `Peserta #${person.id} • ${assigned.length} dari ${TOTAL}`;
-      $("hint").textContent = `Selamat! ${person.name} masuk ke Group ${String(group).padStart(2,"0")}.`;
+
+      // Tampilkan lima nama dan kelompoknya pada area utama.
+      
+const nameContainer = $("name");
+nameContainer.innerHTML = "";
+
+winners.forEach(person => {
+  const nameLine = document.createElement("div");
+  nameLine.className = "participant-name";
+  nameLine.textContent = person.name;
+  nameContainer.appendChild(nameLine);
+});
+
+
+$("group").textContent = "";
+
+      $("status").textContent = "BATCH DRAW COMPLETE";
+      $("meta").textContent =
+        `${winners.length} peserta terundi • ${assigned.length} dari ${TOTAL}`;
+
+      $("hint").textContent =
+        winners.map(person =>
+          `${person.name} → GROUP ${String(person.group).padStart(2, "0")}`
+        ).join(" | ");
+
       confetti();
 
       setTimeout(() => {
         $("name").classList.remove("reveal");
         $("group").classList.remove("reveal");
-      }, 650);
+      }, 900);
 
-busy = false;
+      if (!available.length) {
+        chooseLeaders();
+        $("saveBtn").disabled = false;
+        document.body.classList.add("done");
+        $("status").textContent = "DRAW COMPLETE";
+        $("hint").textContent =
+          `Semua ${TOTAL} peserta sudah mendapatkan kelompok.`;
+      }
 
-if (!available.length) {
-    chooseLeaders();
+      render();
 
-    $("saveBtn").disabled = false;
-
-    document.body.classList.add("done");
-    $("status").textContent = "DRAW COMPLETE";
-    $("hint").textContent = "Semua 68 peserta sudah mendapatkan kelompok.";
-}
-
-render();
-
+      busy = false;
+      $("drawBtn").disabled = !available.length;
     }
   }, 85);
 }
