@@ -102,6 +102,7 @@ button{font:inherit}
 .confetti i{position:absolute;width:8px;height:14px;top:-20px;animation:fall 2.6s linear forwards;opacity:.9}
 @keyframes fall{to{transform:translate3d(var(--x),110vh,0) rotate(720deg);opacity:0}}
 .hint{margin-top:14px;color:#cbd1df;font-size:12px;min-height:18px}
+.hint.history-hidden{display:none!important}
 .footer-note{text-align:center;color:#707991;font-size:11px;margin-top:22px}
 @media(max-width:1050px){.hero{grid-template-columns:1fr}.stage{min-height:560px}.board{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.results-actions{width:100%;justify-content:space-between}#leaderBtn{width:100%}.app{padding:16px 10px 35px}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%;justify-content:flex-start}.stage{min-height:530px;padding:24px 12px;border-radius:18px}.stage::before{width:360px;height:360px}.stage::after{width:290px;height:290px}.side{padding:16px}.board{grid-template-columns:1fr}.name-wrap{min-height:125px;padding:8px}.group-mini{grid-template-columns:1fr 1fr}.btn,.draw-btn{width:100%}.controls{width:100%}}
@@ -901,6 +902,7 @@ function reset() {
   $("status").textContent = "READY";
   $("meta").textContent = `${TOTAL} peserta • 8 kelompok •`;
   $("hint").textContent = "Tekan tombol di bawah untuk memulai undian.";
+  $("hint").classList.remove("history-hidden");
   render();
 }
 
@@ -1089,6 +1091,7 @@ function draw() {
       $("group").classList.add("reveal");
 
       // Tampilkan lima nama dan kelompoknya pada area utama.
+      $("hint").classList.add("history-hidden");
       
 const nameContainer = $("name");
 nameContainer.innerHTML = "";
