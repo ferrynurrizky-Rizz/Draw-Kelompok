@@ -96,15 +96,15 @@ button{font:inherit}
 .person{font-size:12px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.045);color:#dfe3ef;overflow-wrap:anywhere}
 .person.new{animation:personIn .45s ease}
 @keyframes personIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
-.done .stage{border-color:rgba(94,230,168,.28)}
-.done .group-reveal{color:var(--green);text-shadow:0 0 40px rgba(94,230,168,.2)}
+.done .stage{border-color:rgba(94,230,158,.28)}
+.done .group-reveal{color:var(--green);text-shadow:0 0 40px rgba(94,230,158,.2)}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 .confetti i{position:absolute;width:8px;height:14px;top:-20px;animation:fall 2.6s linear forwards;opacity:.9}
 @keyframes fall{to{transform:translate3d(var(--x),110vh,0) rotate(720deg);opacity:0}}
 .hint{margin-top:14px;color:#cbd1df;font-size:12px;min-height:18px}
 .footer-note{text-align:center;color:#707991;font-size:11px;margin-top:22px}
 @media(max-width:1050px){.hero{grid-template-columns:1fr}.stage{min-height:560px}.board{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.app{padding:16px 10px 35px}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%;justify-content:flex-start}.stage{min-height:530px;padding:24px 12px;border-radius:18px}.stage::before{width:360px;height:360px}.stage::after{width:290px;height:290px}.side{padding:16px}.board{grid-template-columns:1fr}.name-wrap{min-height:125px;padding:8px}.group-mini{grid-template-columns:1fr 1fr}.btn,.draw-btn{width:100%}.controls{width:100%}}
+@media(max-width:620px){.results-actions{width:100%;justify-content:space-between}#leaderBtn{width:100%}.app{padding:16px 10px 35px}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%;justify-content:flex-start}.stage{min-height:530px;padding:24px 12px;border-radius:18px}.stage::before{width:360px;height:360px}.stage::after{width:290px;height:290px}.side{padding:16px}.board{grid-template-columns:1fr}.name-wrap{min-height:125px;padding:8px}.group-mini{grid-template-columns:1fr 1fr}.btn,.draw-btn{width:100%}.controls{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ===== MOBILE RESPONSIVE ===== */
@@ -344,16 +344,16 @@ body::after{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:
     radial-gradient(circle at 50% 42%,rgba(117,108,255,.065),transparent 30%),
-    radial-gradient(circle at 85% 80%,rgba(217,168,78,.045),transparent 24%);
+    radial-gradient(circle at 85% 80%,rgba(217,158,78,.045),transparent 24%);
 }
 .app{z-index:1}
 .stage,.side,.card{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.stage{box-shadow:0 35px 120px rgba(0,0,0,.68),0 0 0 1px rgba(255,255,255,.025) inset}
-.stage::before{box-shadow:0 0 160px rgba(117,108,255,.13) inset,0 0 90px rgba(217,168,78,.035)}
+.stage{box-shadow:0 35px 120px rgba(0,0,0,.58),0 0 0 1px rgba(255,255,255,.025) inset}
+.stage::before{box-shadow:0 0 160px rgba(117,108,255,.13) inset,0 0 90px rgba(217,158,78,.035)}
 .brand h1{background:linear-gradient(90deg,#fff,#ffe6a1);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kicker{color:#8f97ad}
 .name{text-shadow:0 8px 40px rgba(0,0,0,.45)}
-.group-reveal{filter:drop-shadow(0 0 22px rgba(217,168,78,.12))}
+.group-reveal{filter:drop-shadow(0 0 22px rgba(217,158,78,.12))}
 .card{box-shadow:0 16px 45px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.025)}
 .gmini{box-shadow:inset 0 1px rgba(255,255,255,.025)}
 .person{border:1px solid rgba(255,255,255,.035)}
@@ -413,7 +413,7 @@ html:fullscreen .results{margin-top:10px;flex:0 0 25vh;min-height:0;display:flex
 html:fullscreen .results-head{margin-bottom:7px}
 html:fullscreen .results-head h2{font-size:16px}
 html:fullscreen .results-head span{font-size:10px}
-html:fullscreen .board{flex:1;min-height:0;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+html:fullscreen .board{flex:1;min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 html:fullscreen .card{min-height:0;height:100%;padding:9px;border-radius:12px;overflow:hidden}
 html:fullscreen .card-head{padding-bottom:6px;margin-bottom:6px}
 html:fullscreen .card-head strong{font-size:10px}
@@ -786,6 +786,12 @@ body.done .board .card {
 
 
 
+
+.results-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.results-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#leaderBtn{min-width:230px;padding:12px 18px;border-radius:12px;font-weight:850}
+#leaderBtn[hidden]{display:none !important}
+#leaderBtn:disabled{opacity:.4;cursor:not-allowed}
 </style>
 
 <link rel="icon" type="image/png" href="./logo-rizz.png">
@@ -811,24 +817,23 @@ body.done .board .card {
       <div class="status" id="status">READY</div>
       <div class="name-wrap"><div class="name" id="name">SIAP UNTUK DIUNDI</div></div>
       <div class="group-reveal" id="group">—</div>
-      <div class="meta" id="meta">• 45 peserta • 6 kelompok •</div>
+      <div class="meta" id="meta">• 58 peserta • 8 kelompok •</div>
       <div class="hint" id="hint">Tekan tombol di bawah untuk memulai undian.</div>
       <div class="controls">
         <button class="draw-btn" id="drawBtn">🎲 MULAI UNDIAN ANGGOTA</button>
-        <button class="draw-btn" id="leaderBtn" style="display:none;margin-top:10px;background:linear-gradient(135deg,#8b7cff,#c084fc)">👑 MULAI PEMILIHAN KETUA</button>
       </div>
     </div>
 
     <aside class="side">
       <div class="side-title">
         <h2>LIVE PROGRESS</h2>
-        <span id="progressText">0 / 45</span>
+        <span id="progressText">0 / 58</span>
       </div>
       <div class="progress"><i id="progressBar"></i></div>
       <div class="stat-grid">
-        <div class="stat"><b id="remaining">45</b><span>Belum</span></div>
+        <div class="stat"><b id="remaining">58</b><span>Belum</span></div>
         <div class="stat"><b id="drawn">0</b><span>Sudah</span></div>
-        <div class="stat"><b>6</b><span>Group</span></div>
+        <div class="stat"><b>8</b><span>Group</span></div>
       </div>
       <div class="group-mini" id="groupMini"></div>
     </aside>
@@ -837,24 +842,23 @@ body.done .board .card {
   <section class="results">
     <div class="results-head">
       <h2>GROUP BOARD</h2>
-      <span>Hasil muncul undian</span>
+      <div class="results-actions">
+        <span>Hasil muncul undian</span>
+        <button class="btn primary" id="leaderBtn" disabled hidden>👑 MULAI PEMILIHAN KETUA</button>
+      </div>
     </div>
     <div class="board" id="board"></div>
   </section>
 
-  <div class="footer-note">Data peserta • 68 peserta • Group 01–07</div>
+  <div class="footer-note">Data peserta • 58 peserta • Group 01–08</div>
 </div>
 <div class="confetti" id="confetti"></div>
 
 <script>
-const participants = [{"id":1,"name":"ERICK SUSANTO"},{"id":2,"name":"FLORENCIA WIDYASTRI"},{"id":3,"name":"TEDDY KOENTJORO"},{"id":4,"name":"EZRA SATRIA KOSASIH"},{"id":5,"name":"WIDI WILLIAM"},{"id":6,"name":"NEVYRA AYUNI BIKHAIRI"},{"id":7,"name":"MUALINADYA PARAMITA"},{"id":8,"name":"KENNY MANUEL"},{"id":9,"name":"ALVIN"},{"id":10,"name":"MUHAMMAD GHOZI AL FATIH"},{"id":11,"name":"NADIYAH HASANAH"},{"id":12,"name":"REBEKA SAPUTRI"},{"id":13,"name":"KRISNA SETIAWAN"},{"id":14,"name":"MANDRA BHAWAWIGUNA"},{"id":15,"name":"HANA SUKMA ANDERA"},{"id":16,"name":"LUSI WAHYUNI"},{"id":17,"name":"ANGGIT CAHYO PERMONO"},{"id":18,"name":"MIA FEBRIYANI"},{"id":19,"name":"MOH NASRULLAH ZAKARIA"},{"id":20,"name":"HASTO CAHYO PRASETYO"},{"id":21,"name":"RESSA RIZKY RAMDHANI"},{"id":22,"name":"MISTIKA OKTAVIANI"},{"id":23,"name":"TAZKIA NADIA"},{"id":24,"name":"JESSICA ALVINA MULIAWAN"},{"id":25,"name":"FAZILA RAHMA EISA"},{"id":26,"name":"THERESA EVANGELIA"},{"id":27,"name":"ARIEF AFFANDI"},{"id":28,"name":"HADI ALAUDDIN"},{"id":29,"name":"OKTAVIANI HIDAYAT"},{"id":30,"name":"MOCHAMMAD BASTOMI"},{"id":31,"name":"ALDA MAYTHA PUTRI"},{"id":32,"name":"IRMA YUDHA ARIANDINI"},{"id":33,"name":"ANNISA AVRILIYANTI"},{"id":34,"name":"SONYA MAVI OLA"},{"id":35,"name":"RICHY DANIEL PANGARIBUAN"},{"id":36,"name":"SIGIT WAHYUDIYANTO"},{"id":37,"name":"WILDAN FAHMI"},{"id":38,"name":"HANS LEONARDO"},{"id":39,"name":"VINKA ZAIN"},{"id":40,"name":"KEZIA ROSANA"},{"id":41,"name":"ANTONIA DEVANI CHRISTIANA ANGELI"},{"id":42,"name":"AKHMAD ZAKIR"},{"id":43,"name":"ANNA PUSPITASARI"},{"id":44,"name":"OCKY DWI ADITYA"},{"id":45,"name":"PAK SARWO"}];
-const EXCLUDED_NAMES = new Set([]);
+const participants = [{"id":1,"name":"ERICK SUSANTO"},{"id":2,"name":"FLORENCIA WIDYASTRI"},{"id":3,"name":"TEDDY KOENTJORO"},{"id":4,"name":"EZRA SATRIA KOSASIH"},{"id":5,"name":"WIDI WILLIAM"},{"id":6,"name":"NEVYRA AYUNI BIKHAIRI"},{"id":7,"name":"MUALINADYA PARAMITA"},{"id":8,"name":"KENNY MANUEL"},{"id":9,"name":"ALVIN"},{"id":10,"name":"MUHAMMAD GHOZI AL FATIH"},{"id":11,"name":"NADIYAH HASANAH"},{"id":12,"name":"REBEKA SAPUTRI"},{"id":13,"name":"KRISNA SETIAWAN"},{"id":14,"name":"MANDRA BHAWAWIGUNA"},{"id":15,"name":"HANA SUKMA ANDERA"},{"id":16,"name":"LUSI WAHYUNI"},{"id":17,"name":"ANGGIT CAHYO PERMONO"},{"id":18,"name":"MIA FEBRIYANI"},{"id":19,"name":"MOH NASRULLAH ZAKARIA"},{"id":20,"name":"HASTO CAHYO PRASETYO"},{"id":21,"name":"RESSA RIZKY RAMDHANI"},{"id":22,"name":"MISTIKA OKTAVIANI"},{"id":23,"name":"TAZKIA NADIA"},{"id":24,"name":"JESSICA ALVINA MULIAWAN"},{"id":25,"name":"FAZILA RAHMA EISA"},{"id":26,"name":"THERESA EVANGELIA"},{"id":27,"name":"ARIEF AFFANDI"},{"id":28,"name":"HADI ALAUDDIN"},{"id":29,"name":"OKTAVIANI HIDAYAT"},{"id":30,"name":"MOCHAMMAD BASTOMI"},{"id":31,"name":"ALDA MAYTHA PUTRI"},{"id":32,"name":"IRMA YUDHA ARIANDINI"},{"id":33,"name":"ANNISA AVRILIYANTI"},{"id":34,"name":"SONYA MAVI OLA"},{"id":35,"name":"SEPTIA NURMALASARI"},{"id":36,"name":"RICHY DANIEL PANGARIBUAN"},{"id":37,"name":"SIGIT WAHYUDIYANTO"},{"id":38,"name":"WILDAN FAHMI"},{"id":39,"name":"HANS LEONARDO"},{"id":40,"name":"VINKA ZAIN"},{"id":41,"name":"KEZIA ROSANA"},{"id":42,"name":"ANTONIA DEVANI CHRISTIANA ANGELI"},{"id":43,"name":"AKHMAD ZAKIR"},{"id":44,"name":"ANNA PUSPITASARI"},{"id":45,"name":"OCKY DWI ADITYA"},{"id":46,"name":"PAK SARWO"},{"id":47,"name":"LUSIYANTI"},{"id":48,"name":"PANDU RADIAN RAFIUDIN"},{"id":49,"name":"ANGGITA MURDIANINGSIH"},{"id":50,"name":"YENI CHAERUNISAH"},{"id":51,"name":"ALVIRA SAFITRI"},{"id":52,"name":"REYNOVASI"},{"id":53,"name":"NUR USWATUN HASANAH"},{"id":54,"name":"DITA WULANDARI"},{"id":55,"name":"RAYHAN SHUHADA"},{"id":56,"name":"ADE AYU SARI"},{"id":57,"name":"BEBY REGILYA SAFITRI"},{"id":58,"name":"ABDUL HASAN"}];
+const ELIGIBLE_PARTICIPANTS = participants;
 
-const ELIGIBLE_PARTICIPANTS = participants.filter(
-  person => !EXCLUDED_NAMES.has(person.name)
-);
-
-const GROUPS = 6;
+const GROUPS = 8;
 const TOTAL = ELIGIBLE_PARTICIPANTS.length;
 
 const $ = id => document.getElementById(id);
@@ -887,11 +891,15 @@ function reset() {
   counts = Array(GROUPS).fill(0);
   leaders = Array(GROUPS).fill(null);
   busy = false;
+  $("leaderBtn").disabled = true;
+  $("leaderBtn").hidden = true;
+  $("leaderBtn").textContent = "👑 MULAI PEMILIHAN KETUA";
+  $("saveBtn").disabled = true;
   document.body.classList.remove("done");
   $("name").textContent = "SIAP UNTUK DIUNDI";
   $("group").textContent = "—";
   $("status").textContent = "READY";
-  $("meta").textContent = `${TOTAL} peserta • 7 kelompok •`;
+  $("meta").textContent = `${TOTAL} peserta • 8 kelompok •`;
   $("hint").textContent = "Tekan tombol di bawah untuk memulai undian.";
   render();
 }
@@ -912,8 +920,8 @@ function render() {
 
   $("drawBtn").disabled = busy || available.length === 0;
   $("drawBtn").textContent = available.length
-    ? "🎲 MULAI UNDIAN"
-    : "✓ DRAW ANGGOTA SELESAI";
+    ? "🎲 MULAI UNDIAN ANGGOTA"
+    : "✓ UNDIAN ANGGOTA SELESAI";
 
   // =========================
   // LIVE GROUP PROGRESS
@@ -1112,12 +1120,13 @@ $("group").textContent = "";
       }, 900);
 
       if (!available.length) {
-        chooseLeaders();
-        $("saveBtn").disabled = false;
+        $("leaderBtn").hidden = false;
+        $("leaderBtn").disabled = false;
+        $("drawBtn").disabled = true;
         document.body.classList.add("done");
         $("status").textContent = "DRAW COMPLETE";
         $("hint").textContent =
-          `Semua ${TOTAL} peserta sudah mendapatkan kelompok.`;
+          `Semua ${TOTAL} peserta sudah mendapatkan kelompok. Lanjutkan dengan tombol MULAI PEMILIHAN KETUA.`;
       }
 
       render();
@@ -1128,43 +1137,95 @@ $("group").textContent = "";
   }, 85);
 }
 
-function drawLeaders() {
-  if (available.length || busy || leaders.some(Boolean)) return;
-  busy = true;
-  $("leaderBtn").disabled = true;
-  $("status").textContent = "PEMILIHAN KETUA...";
-  $("name").textContent = "MENENTUKAN KETUA KELOMPOK";
-  $("group").textContent = "👑";
-  $("hint").textContent = "Ketua dipilih secara acak dari anggota masing-masing kelompok.";
+function startLeaderSelection() {
+  if (busy || available.length || assigned.length !== TOTAL || leaders.every(Boolean)) return;
 
-  const groups = Array.from({length: GROUPS}, (_, i) => i + 1);
-  let index = 0;
-  const interval = setInterval(() => {
-    const g = groups[index];
-    const members = assigned.filter(x => x.group === g);
-    leaders[g - 1] = members[Math.floor(Math.random() * members.length)];
-    $("name").textContent = leaders[g - 1].name;
-    $("group").textContent = "GROUP " + String(g).padStart(2, "0");
-    $("status").textContent = "KETUA GROUP " + String(g).padStart(2, "0");
-    render();
-    index++;
-    if (index >= groups.length) {
-      clearInterval(interval);
-      busy = false;
-      $("leaderBtn").style.display = "none";
-      $("saveBtn").disabled = false;
-      document.body.classList.add("done");
-      $("status").textContent = "PEMILIHAN KETUA SELESAI";
-      $("hint").textContent = "Seluruh 6 kelompok sudah memiliki ketua. Hasil drawing siap disimpan.";
-      confetti();
-      render();
+  busy = true;
+  const button = $("leaderBtn");
+  button.hidden = false;
+  button.disabled = true;
+  button.textContent = "👑 SEDANG MEMILIH KETUA...";
+  $("drawBtn").disabled = true;
+  $("status").textContent = "PEMILIHAN KETUA DIMULAI";
+  $("name").classList.remove("reveal");
+  $("name").classList.add("rolling");
+  $("hint").textContent = "Pemilihan ketua dilakukan satu per satu, mulai dari Group 01 hingga Group 08.";
+
+  let currentGroup = 1;
+  const durationPerGroup = 1450;
+
+  function drawOneLeader(group) {
+    const members = assigned.filter(person => person.group === group);
+    if (!members.length) {
+      currentGroup++;
+      if (currentGroup <= GROUPS) drawOneLeader(currentGroup);
+      else finishLeaderSelection();
+      return;
     }
-  }, 1100);
+
+    $("status").textContent = `MENGUNDI KETUA GROUP ${String(group).padStart(2, "0")}`;
+    $("group").textContent = `GROUP ${String(group).padStart(2, "0")}`;
+    $("meta").textContent = `Pemilihan ketua ${group} dari ${GROUPS}`;
+    const start = performance.now();
+
+    const timer = setInterval(() => {
+      const preview = members[Math.floor(Math.random() * members.length)];
+      $("name").textContent = preview.name;
+
+      if (performance.now() - start >= durationPerGroup) {
+        clearInterval(timer);
+        const leader = members[Math.floor(Math.random() * members.length)];
+        leaders[group - 1] = leader;
+
+        $("name").classList.remove("rolling");
+        $("name").classList.add("reveal");
+        $("name").textContent = leader.name;
+        $("status").textContent = `KETUA GROUP ${String(group).padStart(2, "0")} TERPILIH`;
+        $("meta").textContent = `Ketua ${group} dari ${GROUPS} kelompok telah ditentukan`;
+        $("hint").textContent = `👑 ${leader.name} terpilih menjadi Ketua Group ${String(group).padStart(2, "0")}. Berikutnya Group ${String(Math.min(group + 1, GROUPS)).padStart(2, "0")}.`;
+        render();
+        confetti();
+
+        setTimeout(() => {
+          $("name").classList.remove("reveal");
+          currentGroup++;
+          if (currentGroup <= GROUPS) {
+            $("name").classList.add("rolling");
+            drawOneLeader(currentGroup);
+          } else {
+            finishLeaderSelection();
+          }
+        }, 650);
+      }
+    }, 75);
+  }
+
+  function finishLeaderSelection() {
+    busy = false;
+    $("name").classList.remove("rolling", "reveal");
+    $("status").textContent = "8 KETUA KELOMPOK TERPILIH";
+    $("group").textContent = "👑 8 KETUA";
+    $("meta").textContent = `${GROUPS} ketua kelompok telah terpilih secara acak.`;
+    $("hint").textContent = leaders.map((leader, i) =>
+      `GROUP ${String(i + 1).padStart(2, "0")}: ${leader.name}`
+    ).join(" • ");
+    $("saveBtn").disabled = false;
+    button.disabled = true;
+    button.textContent = "✓ KETUA SUDAH DIPILIH";
+    render();
+    confetti();
+  }
+
+  drawOneLeader(currentGroup);
 }
 
 function saveResult() {
   if (assigned.length !== TOTAL) {
-    alert("Undian belum selesai. Selesaikan semua 45 peserta terlebih dahulu.");
+    alert(`Undian belum selesai. Selesaikan semua ${TOTAL} peserta terlebih dahulu.`);
+    return;
+  }
+  if (!leaders.every(Boolean)) {
+    alert("Pemilihan ketua belum dilakukan. Tekan MULAI PEMILIHAN KETUA terlebih dahulu.");
     return;
   }
 
@@ -1211,6 +1272,7 @@ function saveResult() {
 }
 
 $("saveBtn").addEventListener("click", saveResult);
+$("leaderBtn").addEventListener("click", startLeaderSelection);
 
 $("drawBtn").addEventListener("click", draw);
 $("resetBtn").addEventListener("click", () => {
